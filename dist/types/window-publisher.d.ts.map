@@ -1,0 +1,1 @@
+{"version":3,"file":"window-publisher.d.ts","sourceRoot":"","sources":["../../src/window-publisher.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,wBAAwB,CAAC;AAEnD,qBAAa,eAAgB,YAAW,SAAS;IACzC,OAAO,CAAC,OAAO,EAAE,MAAM,EAAE,KAAK,EAAE,MAAM,EAAE,OAAO,EAAE,GAAG,GAAG,OAAO,CAAC,IAAI,CAAC;CAK3E"}

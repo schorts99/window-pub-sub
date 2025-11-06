@@ -1,0 +1,1 @@
+{"version":3,"file":"window-publisher.js","sourceRoot":"","sources":["../../src/window-publisher.ts"],"names":[],"mappings":";;;AAEA,MAAa,eAAe;IAC1B,KAAK,CAAC,OAAO,CAAC,OAAe,EAAE,KAAa,EAAE,OAAY;QACxD,MAAM,SAAS,GAAG,GAAG,OAAO,IAAI,KAAK,EAAE,CAAC;QAExC,MAAM,CAAC,aAAa,CAAC,IAAI,WAAW,CAAC,SAAS,EAAE,EAAE,MAAM,EAAE,OAAO,EAAE,CAAC,CAAC,CAAC;IACxE,CAAC;CACF;AAND,0CAMC"}
