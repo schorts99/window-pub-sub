@@ -1,11 +1,13 @@
-import { type Subscription } from "@schorts/shared-kernel";
+import type { Subscriber, MessageHandler, Subscription } from "@schorts/shared-kernel";
 
-export class WindowSubscription implements Subscription {
-  private subscriptions = new Map<string, Map<string, { handler: (payload: any) => void, wrapper: (e: Event) => void }>>();
+export class WindowSubscription implements Subscriber {
+  private subscriptions = new Map<string, Map<string, Set<{ handler: MessageHandler, wrapper: (e: Event) => void }>>>();
 
-  connect(): void {}
-
-  subscribe(channel: string, event: string, handler: (payload: any) => void): void {
+  async subscribe<T = any>(
+    channel: string,
+    event: string,
+    handler: MessageHandler<T>
+  ): Promise<Subscription> {
     const fullEvent = `${channel}:${event}`;
 
     if (!this.subscriptions.has(channel)) {
@@ -15,34 +17,35 @@ export class WindowSubscription implements Subscription {
     const channelSubs = this.subscriptions.get(channel)!;
 
     if (!channelSubs.has(event)) {
-      const wrapper = (e: Event) => {
-        if (e instanceof CustomEvent) {
-          handler(e.detail);
-        }
-      };
+      channelSubs.set(event, new Set());
+    }
 
-      channelSubs.set(event, { handler, wrapper });
+    const eventSubs = channelSubs.get(event)!;
+
+    const wrapper = (e: Event) => {
+      if (e instanceof CustomEvent) {
+        handler(e.detail);
+      }
+    };
+
+    const subscription = { handler, wrapper };
+    eventSubs.add(subscription);
+
+    if (eventSubs.size === 1) {
       window.addEventListener(fullEvent, wrapper);
     }
-  }
 
-  unsubscribe(channel: string): void {
-    if (this.subscriptions.has(channel)) {
-      const channelSubs = this.subscriptions.get(channel)!;
-
-      for (const [event, { wrapper }] of channelSubs) {
-        const fullEvent = `${channel}:${event}`;
-
-        window.removeEventListener(fullEvent, wrapper);
-      }
-
-      this.subscriptions.delete(channel);
-    }
-  }
-
-  disconnect(): void {
-    for (const channel of this.subscriptions.keys()) {
-      this.unsubscribe(channel);
-    }
+    return {
+      unsubscribe: () => {
+        eventSubs.delete(subscription);
+        if (eventSubs.size === 0) {
+          window.removeEventListener(fullEvent, wrapper);
+          channelSubs.delete(event);
+          if (channelSubs.size === 0) {
+            this.subscriptions.delete(channel);
+          }
+        }
+      },
+    };
   }
 }
