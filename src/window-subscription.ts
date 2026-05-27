@@ -38,9 +38,11 @@ export class WindowSubscription implements Subscriber {
     return {
       unsubscribe: () => {
         eventSubs.delete(subscription);
+
         if (eventSubs.size === 0) {
           window.removeEventListener(fullEvent, wrapper);
           channelSubs.delete(event);
+
           if (channelSubs.size === 0) {
             this.subscriptions.delete(channel);
           }

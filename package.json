@@ -1,7 +1,7 @@
 {
   "name": "@schorts/pub-sub-window",
-  "version": "1.0.0-beta.0",
-  "description": "",
+  "version": "1.0.0",
+  "description": "A lightweight TypeScript library for event-driven communication in web applications using the browser's window object for publish-subscribe (pub/sub) patterns. This package provides implementations of Subscription and Publisher interfaces from @schorts/shared-kernel, enabling decoupled event handling across components.",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/types/index.d.ts",
@@ -32,7 +32,7 @@
     "jest-html-reporter": "^4.3.0",
     "ts-jest": "^29.4.4",
     "typescript": "^5.9.2",
-    "@schorts/shared-kernel": "^9.0.3"
+    "@schorts/shared-kernel": "^9.7.1"
   },
   "repository": {
     "type": "git",
@@ -52,6 +52,6 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@schorts/shared-kernel": "^9.0.3"
+    "@schorts/shared-kernel": "^9.7.1"
   }
 }

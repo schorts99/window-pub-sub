@@ -10,6 +10,7 @@
     # pkgs.python311Packages.pip
     pkgs.nodejs_latest
     # pkgs.nodePackages.nodemon
+    pkgs.gh
   ];
   # Sets environment variables in the workspace
   env = {};
